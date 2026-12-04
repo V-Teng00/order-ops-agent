@@ -1,9 +1,13 @@
 from pathlib import Path
 import pandas as pd
 from sqlalchemy import create_engine, text
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 RAW = Path("data/raw")
-engine = create_engine("postgresql+psycopg://ops:ops@localhost:5432/olist")
+engine = create_engine(os.environ["DATABASE_URL"])
 
 TABLES = {
     "olist_customers_dataset.csv": "customers",
@@ -31,3 +35,9 @@ with engine.connect() as c:
         WHERE order_delivered_customer_date > order_estimated_delivery_date
     """)).scalar()
     print(f"Late deliveries: {late:,}")
+    
+with engine.begin() as c:
+    c.execute(text("ALTER TABLE orders ADD PRIMARY KEY (order_id)"))
+    c.execute(text("CREATE INDEX ON order_items (order_id)"))
+    c.execute(text("CREATE INDEX ON order_items (seller_id)"))
+    c.execute(text("CREATE INDEX ON reviews (order_id)"))
