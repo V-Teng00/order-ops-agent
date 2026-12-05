@@ -41,3 +41,5 @@ with engine.begin() as c:
     c.execute(text("CREATE INDEX ON order_items (order_id)"))
     c.execute(text("CREATE INDEX ON order_items (seller_id)"))
     c.execute(text("CREATE INDEX ON reviews (order_id)"))
+    c.execute(text("ALTER TABLE customers ADD PRIMARY KEY (customer_id)"))
+    c.execute(text("CREATE INDEX ON orders (customer_id)"))
