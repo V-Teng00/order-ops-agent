@@ -14,6 +14,11 @@ load_dotenv()
 ROOT = Path(__file__).resolve().parents[2]
 SERVER = ROOT / "services" / "mcp_server" / "server.py"
 
+READ_ONLY_TOOLS = {
+    "get_order", "find_late_orders", "get_seller_stats", "get_low_reviews",
+    "get_kpi_summary", "get_state_stats", "list_actions",
+}
+
 MCP_CONFIG = {
     "mcpServers": {
         "olist": {"command": sys.executable, "args": [str(SERVER)]}
@@ -40,7 +45,7 @@ def print_trace(messages):
 
 async def main(question: str):
     async with MCPAdapter(MCP_CONFIG) as adapter:
-        tools = await adapter.list_tools()
+        tools = [t for t in await adapter.list_tools() if t.name in READ_ONLY_TOOLS]
         print(f"Tools loaded: {[t.name for t in tools]}\n")
 
         agent = create_agent(get_llm(), tools, system_prompt=SYSTEM_PROMPT)
