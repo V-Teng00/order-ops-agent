@@ -4,9 +4,14 @@ import os
 from langchain.agents import create_agent
 from state import SpecialistReport
 
+SHARED_RULES = """
+
+Output language:
+- Write summary, reason and details in English.
+- Only customer message text is in Brazilian Portuguese."""
 
 def build_specialist(llm, tools, system_prompt):
-    return create_agent(llm, tools, system_prompt=system_prompt,
+    return create_agent(llm, tools, system_prompt=system_prompt + SHARED_RULES,
                         response_format=SpecialistReport)
 
 

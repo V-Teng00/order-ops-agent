@@ -83,6 +83,6 @@ def find_orphaned_approvals() -> list[dict]:
             FROM ops_actions a
             LEFT JOIN ops_runs r ON r.thread_id = a.thread_id
             WHERE a.status = 'pending_approval'
-              AND r.status IS DISTINCT FROM 'paused'
+              AND (r.status IS NULL OR r.status IN ('completed', 'failed'))
         """)).mappings().all()
     return [dict(r) for r in rows]

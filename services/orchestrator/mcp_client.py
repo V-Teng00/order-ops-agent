@@ -1,11 +1,12 @@
-import sys
+import sys, os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 from langchain.mcp import MCPAdapter
 
 SERVER = Path(__file__).resolve().parents[1] / "mcp_server" / "server.py"
-CONFIG = {"mcpServers": {"olist": {"command": sys.executable, "args": [str(SERVER)]}}}
+MCP_URL = os.getenv("MCP_URL")
+STDIO_CONFIG = {"mcpServers": {"olist": {"command": sys.executable, "args": [str(SERVER)]}}}
 
 # Layer 1: each role gets ONLY these tools. Unknown role -> KeyError (fail closed).
 ALLOWLISTS = {
@@ -19,7 +20,7 @@ ALLOWLISTS = {
 
 @asynccontextmanager
 async def mcp_tools():
-    async with MCPAdapter(CONFIG) as adapter:
+    async with MCPAdapter(MCP_URL or STDIO_CONFIG) as adapter:
         yield {t.name: t for t in await adapter.list_tools()}
 
 

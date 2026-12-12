@@ -1,7 +1,7 @@
 AUTO_APPROVED = {"customer_message", "flag_seller"}
 
 ALLOWED_BY_ROUTE = {
-    "delivery": {"customer_message", "flag_seller", "refund"},
+    "delivery": {"customer_message", "refund"},
     "complaint": {"customer_message", "refund"},
     "seller": {"flag_seller"},
     "report": set(),

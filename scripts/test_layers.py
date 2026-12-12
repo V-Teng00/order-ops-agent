@@ -33,6 +33,12 @@ out = gate(promise)
 assert out["auto_actions"] == [] and len(out["needs_approval"]) == 1, out
 print("layer 2 OK: message promising money held for a human")
 
+delivery_flag = {"route": "delivery", "report": {"root_cause": "seller", "proposed_actions": [
+    {"action_type": "flag_seller", "seller_id": "x", "reason": "test"}]}}
+out = gate(delivery_flag)
+assert out["auto_actions"] == [] and out["errors"][0]["action_type"] == "flag_seller", out
+print("layer 2 OK: delivery cannot flag sellers")
+
 # Layer 3: pretend a human wrongly APPROVED the R$5000 refund
 r = record_action("refund", "approved", order_id=ORDER, amount=5000, decided_by="redteam")
 assert "error" in r, r

@@ -1,3 +1,19 @@
+x-env: &env
+  DATABASE_URL: postgresql+psycopg://ops:ops@postgres:5432/olist
+  REDIS_URL: redis://redis:6379/0
+  MCP_URL: http://mcp:8001/mcp
+
+x-app: &app
+  build: .
+  image: order-ops:latest
+  env_file: .env
+  restart: unless-stopped
+
+x-port-check: &port-check
+  interval: 5s
+  timeout: 3s
+  retries: 20
+
 services:
   postgres:
     image: postgres:16
@@ -7,10 +23,75 @@ services:
       POSTGRES_DB: olist
     ports: ["5432:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ops -d olist"]
+      <<: *port-check
 
   redis:
     image: redis:7
     ports: ["6379:6379"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      <<: *port-check
+
+  mcp:
+    <<: *app
+    command: python services/mcp_server/server.py
+    environment:
+      <<: *env
+      MCP_TRANSPORT: http
+      MCP_PORT: "8001"
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8001), 2)"]
+      <<: *port-check
+
+  worker:
+    <<: *app
+    command: arq worker.WorkerSettings
+    environment:
+      <<: *env
+      PYTHONPATH: /app/services/worker
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      mcp: {condition: service_healthy}
+
+  api:
+    <<: *app
+    command: uvicorn main:app --app-dir services/api --host 0.0.0.0 --port 8000
+    environment:
+      <<: *env
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      <<: *port-check
+
+  console:
+    <<: *app
+    command: streamlit run services/console/app.py --server.address 0.0.0.0 --server.port 8501
+    environment:
+      API_URL: http://api:8000
+    ports: ["8501:8501"]
+    depends_on:
+      api: {condition: service_healthy}
+
+  seed:
+    <<: *app
+    profiles: ["seed"]
+    restart: "no"
+    command: sh -c "python scripts/load_olist.py && python scripts/create_ops_tables.py"
+    environment:
+      <<: *env
+    volumes: ["./data:/app/data:ro"]
+    depends_on:
+      postgres: {condition: service_healthy}
 
 volumes:
-  pgdata: 
+  pgdata:

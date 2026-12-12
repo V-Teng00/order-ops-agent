@@ -295,4 +295,8 @@ def decide_action(action_id: int, decision: str, decided_by: str) -> dict:
     return rows[0]
 
 if __name__ == "__main__":
-    mcp.run()  # stdio transport by default
+    if os.getenv("MCP_TRANSPORT") == "http":
+        mcp.run(transport="streamable-http", host="0.0.0.0",
+                port=int(os.getenv("MCP_PORT", "8001")))
+    else:
+        mcp.run()  # stdio for local dev, Inspector and the CLI

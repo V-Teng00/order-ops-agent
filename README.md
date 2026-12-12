@@ -289,8 +289,8 @@ order-ops-agent/
 - [x] **3. Single agent:** ReAct baseline over MCP; 6 scenario tests
 - [x] **4. Multi-agent graph:** router, 4 specialists, policy gate, audited executor, durable human approval
 - [x] **5. Entry points:** FastAPI (webhook, chat, runs, approvals), Redis queue, concurrent background worker
-- [ ] **6. Event simulator:** replay historical Olist activity as webhook traffic, with a dry-run mode and event caps
-- [ ] **7. Ops console (Streamlit):** live run feed, approval queue with approve/reject buttons, event and chat forms; talks only to the API
+- [x] **6. Event simulator:** replay historical Olist activity as webhook traffic, with a dry-run mode and event caps
+- [x] **7. Ops console (Streamlit):** live run feed, approval queue with approve/reject buttons, event and chat forms; talks only to the API
 - [ ] **8. Full Docker Compose deployment:** API, worker, MCP server (HTTP), console, Postgres and Redis
 - [ ] **9. Evals and tracing:** scenario test set, routing accuracy, action correctness, tool-call counts, cost per event
 - [ ] **10. Demo video and final write-up**
