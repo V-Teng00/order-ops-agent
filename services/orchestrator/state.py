@@ -33,4 +33,6 @@ class OpsState(TypedDict, total=False):
     needs_approval: list[dict]  # set by gate
     executed: list[dict]        # set by executor
     pending: list[dict]
+    decision: dict              # human's answer from the interrupt
+    decided: list[dict]         # actions after approve/reject
     errors: Annotated[list[dict], operator.add]

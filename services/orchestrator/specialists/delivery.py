@@ -12,7 +12,8 @@ Steps:
 
 Action rules:
 - customer_message: if days_late > 0. Short, polite, in Brazilian Portuguese. Do not blame
-  the seller or carrier to the customer.
+  the seller or carrier. NEVER mention or promise a refund, reimbursement or compensation:
+  refunds need human approval and may be rejected.
 - flag_seller: only if root cause is 'seller' AND seller late_rate > 2x platform rate.
 - refund: only if days_late > 7 AND root cause is not 'data_issue'.
   amount = sum of the order's freight_value. Never more.

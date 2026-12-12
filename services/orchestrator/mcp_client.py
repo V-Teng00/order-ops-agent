@@ -13,7 +13,7 @@ ALLOWLISTS = {
     "complaint": {"get_order", "list_actions"},
     "seller": {"get_seller_stats", "get_kpi_summary", "list_actions"},
     "report": {"get_kpi_summary", "get_state_stats"},
-    "executor": {"record_action"},
+    "executor": {"record_action", "decide_action"},
 }
 
 

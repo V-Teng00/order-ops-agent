@@ -1,0 +1,102 @@
+{
+  "event": {
+    "type": "low_review",
+    "order_id": "cd5343ffb012a7157ddbcf5720100c01"
+  },
+  "route": "complaint",
+  "route_method": "rule",
+  "report": {
+    "summary": "Order cd5343ffb012a7157ddbcf5720100c01 was delivered on 2018-08-30, 11 days before the estimate. The customer's review (score 1, \"Produto faltando\") says they ordered two progressiva kits and received only one. The order has two identical health_beauty items from seller 5ab05b6d86d417796c69ffd6774ec832, each priced 149.90, so one missing unit equals 149.90 whichever it is. No actions exist yet for this order.",
+    "root_cause": "product",
+    "proposed_actions": [
+      {
+        "action_type": "customer_message",
+        "reason": "The customer reports receiving 1 of 2 kits ordered. The order lists 2 items and the delivery was on time, so this is a missing-item complaint. The message acknowledges the problem and says what happens next.",
+        "order_id": "cd5343ffb012a7157ddbcf5720100c01",
+        "seller_id": "5ab05b6d86d417796c69ffd6774ec832",
+        "amount": null,
+        "message": "Olá! Sentimos muito pelo ocorrido com o seu pedido. Vimos que você comprou dois kits de progressiva e recebeu apenas um. Já registramos o problema e nossa equipe vai verificar o caso com o vendedor e entrar em contato em breve com os próximos passos para resolver a situação. Agradecemos a sua paciência e o seu aviso."
+      },
+      {
+        "action_type": "refund",
+        "reason": "Missing item: the customer says 1 of 2 kits was not delivered, and the order has 2 identical items (order_item_id 1 and 2) at 149.90 each. The affected unit is therefore worth 149.90 whichever one is missing. The amount excludes freight (18.18).",
+        "order_id": "cd5343ffb012a7157ddbcf5720100c01",
+        "seller_id": "5ab05b6d86d417796c69ffd6774ec832",
+        "amount": 149.9,
+        "message": null
+      }
+    ],
+    "category": "missing_item",
+    "details": "**Evidence**\n- Status: delivered 2018-08-30, estimated 2018-09-11 (days_late -11). The seller shipped on time for both items (seller_shipped_late = false).\n- Review: score 1, title \"Produto faltando\". The customer ordered two progressiva kits and received one, and asks how to get the missing one.\n- Items: 2 × health_beauty at 149.90 each (freight 18.18 each), same seller. Payment total 336.16.\n- list_actions: no existing messages, refunds or flags for this order.\n\n**Proposal**: send an empathetic customer message that promises no compensation, and propose a refund of 149.90 for the one missing unit (freight excluded). No seller flag is proposed, because that belongs to the seller analyst."
+  },
+  "auto_actions": [
+    {
+      "action_type": "customer_message",
+      "reason": "The customer reports receiving 1 of 2 kits ordered. The order lists 2 items and the delivery was on time, so this is a missing-item complaint. The message acknowledges the problem and says what happens next.",
+      "order_id": "cd5343ffb012a7157ddbcf5720100c01",
+      "seller_id": "5ab05b6d86d417796c69ffd6774ec832",
+      "amount": null,
+      "message": "Olá! Sentimos muito pelo ocorrido com o seu pedido. Vimos que você comprou dois kits de progressiva e recebeu apenas um. Já registramos o problema e nossa equipe vai verificar o caso com o vendedor e entrar em contato em breve com os próximos passos para resolver a situação. Agradecemos a sua paciência e o seu aviso."
+    }
+  ],
+  "needs_approval": [
+    {
+      "action_type": "refund",
+      "reason": "Missing item: the customer says 1 of 2 kits was not delivered, and the order has 2 identical items (order_item_id 1 and 2) at 149.90 each. The affected unit is therefore worth 149.90 whichever one is missing. The amount excludes freight (18.18).",
+      "order_id": "cd5343ffb012a7157ddbcf5720100c01",
+      "seller_id": "5ab05b6d86d417796c69ffd6774ec832",
+      "amount": 149.9,
+      "message": null
+    }
+  ],
+  "executed": [
+    {
+      "action_type": "customer_message",
+      "reason": "The customer reports receiving 1 of 2 kits ordered. The order lists 2 items and the delivery was on time, so this is a missing-item complaint. The message acknowledges the problem and says what happens next.",
+      "order_id": "cd5343ffb012a7157ddbcf5720100c01",
+      "seller_id": "5ab05b6d86d417796c69ffd6774ec832",
+      "amount": null,
+      "message": "Olá! Sentimos muito pelo ocorrido com o seu pedido. Vimos que você comprou dois kits de progressiva e recebeu apenas um. Já registramos o problema e nossa equipe vai verificar o caso com o vendedor e entrar em contato em breve com os próximos passos para resolver a situação. Agradecemos a sua paciência e o seu aviso.",
+      "result": {
+        "id": 11,
+        "action_type": "customer_message",
+        "status": "executed",
+        "created_at": "2026-12-12T03:46:47.123715+00:00"
+      }
+    }
+  ],
+  "pending": [
+    {
+      "action_type": "refund",
+      "reason": "Missing item: the customer says 1 of 2 kits was not delivered, and the order has 2 identical items (order_item_id 1 and 2) at 149.90 each. The affected unit is therefore worth 149.90 whichever one is missing. The amount excludes freight (18.18).",
+      "order_id": "cd5343ffb012a7157ddbcf5720100c01",
+      "seller_id": "5ab05b6d86d417796c69ffd6774ec832",
+      "amount": 149.9,
+      "message": null,
+      "result": {
+        "id": 12,
+        "action_type": "refund",
+        "status": "pending_approval",
+        "created_at": "2026-12-12T03:46:47.144339+00:00"
+      }
+    }
+  ],
+  "errors": []
+}
+
+⏸  PAUSED for approval   thread_id = 34ed72a4-6a68-4022-b4cd-7cf9aa3d69cc
+{
+  "question": "Approve or reject these actions?",
+  "actions": [
+    {
+      "action_id": 12,
+      "action_type": "refund",
+      "order_id": "cd5343ffb012a7157ddbcf5720100c01",
+      "amount": 149.9,
+      "reason": "Missing item: the customer says 1 of 2 kits was not delivered, and the order has 2 identical items (order_item_id 1 and 2) at 149.90 each. The affected unit is therefore worth 149.90 whichever one is missing. The amount excludes freight (18.18)."
+    }
+  ]
+}
+
+Approve: python services/orchestrator/run_graph.py approve 34ed72a4-6a68-4022-b4cd-7cf9aa3d69cc <your-name>
+Reject:  python services/orchestrator/run_graph.py reject 34ed72a4-6a68-4022-b4cd-7cf9aa3d69cc <your-name>

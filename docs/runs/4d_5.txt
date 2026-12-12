@@ -1,0 +1,20 @@
+{
+  "event": {
+    "type": "seller_check",
+    "seller_id": "cb41bfbcbda0aea354a834ab222f9a59"
+  },
+  "route": "seller",
+  "route_method": "rule",
+  "report": {
+    "summary": "Seller cb41bfbcbda0aea354a834ab222f9a59 (sao paulo, SP) has 12 orders, a late rate of 0.364 (4 late orders), an average review of 3.33 and 4 bad reviews. The platform late rate is 0.081, so 2x is 0.162, and the seller's rate exceeds that. The seller's fault share of late orders is 0.75, which is at least 0.5, so root cause is seller. The seller has only 12 orders, below the 20-order minimum, so I am not proposing a flag. Recommend monitoring this seller as volume grows. list_actions returned no existing actions for this seller.",
+    "root_cause": "seller",
+    "proposed_actions": [],
+    "category": "not_applicable",
+    "details": null
+  },
+  "auto_actions": [],
+  "needs_approval": [],
+  "executed": [],
+  "pending": [],
+  "errors": []
+}

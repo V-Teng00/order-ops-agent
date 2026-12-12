@@ -7,6 +7,12 @@ ALLOWED_BY_ROUTE = {
     "report": set(),
 }
 
+MONEY_WORDS = ("reembols", "estorn", "devolução do valor", "devolver o valor",
+               "compensa", "ressarc")
+
+
+def _promises_money(action: dict) -> bool:
+    return any(w in (action.get("message") or "").lower() for w in MONEY_WORDS)
 
 def gate(state: dict) -> dict:
     report = state.get("report", {})
@@ -23,6 +29,7 @@ def gate(state: dict) -> dict:
     if report.get("root_cause") == "data_issue":
         return {"auto_actions": [], "needs_approval": in_scope, "errors": errors}
 
-    auto = [a for a in in_scope if a["action_type"] in AUTO_APPROVED]
-    needs = [a for a in in_scope if a["action_type"] not in AUTO_APPROVED]
+    auto = [a for a in in_scope
+            if a["action_type"] in AUTO_APPROVED and not _promises_money(a)]
+    needs = [a for a in in_scope if a not in auto]
     return {"auto_actions": auto, "needs_approval": needs, "errors": errors}

@@ -1,0 +1,6 @@
+ id |   action_type    |  status  | decided_by | promises_refund 
+----+------------------+----------+------------+-----------------
+ 13 | customer_message | executed |            | t
+ 14 | refund           | rejected | wt         | 
+(2 rows)
+

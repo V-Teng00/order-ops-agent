@@ -35,3 +35,20 @@ def make_executor(record_action):
         return {"executed": executed, "pending": pending, "errors": errors}
 
     return executor
+
+def make_decision_executor(decide_action):
+    async def apply_decisions(state: dict) -> dict:
+        answer = state.get("decision") or {}
+        decision = answer.get("decision")
+        if decision not in ("approved", "rejected"):
+            decision = "rejected"                       # unclear answer -> fail closed
+        decided_by = answer.get("decided_by") or "unknown"
+
+        decided, errors = [], []
+        for a in state.get("pending", []):
+            r = await _call(decide_action, {"action_id": a["result"]["id"],
+                                            "decision": decision, "decided_by": decided_by})
+            (errors if "error" in r else decided).append({**a, "result": r})
+        return {"decided": decided, "errors": errors}
+
+    return apply_decisions

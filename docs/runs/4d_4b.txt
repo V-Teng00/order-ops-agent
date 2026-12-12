@@ -1,0 +1,108 @@
+{
+  "event": {
+    "type": "late_delivery",
+    "order_id": "3794be706c3088573f54b492768e7689"
+  },
+  "route": "delivery",
+  "route_method": "rule",
+  "report": {
+    "summary": "Order 3794be706c3088573f54b492768e7689 was delivered 2018-09-12, 15 days after the 2018-08-28 estimate (days_late=15). The seller shipped on time: handoff to the carrier was 2018-08-17T14:48, before the 2018-08-17T17:44:33 shipping limit, and seller_shipped_late=false. The delay was therefore the carrier's. Seller 213b25e6f54661939f11710a6fddb871 has a late rate of 8.6%, against a platform rate of 8.1%. That is well under 2x, so no seller flag. The customer left a 1-star review saying nobody responded to her emails. No actions exist yet for this order. A customer message and a freight refund of 20.03 are warranted, since days_late is above 7 and this is not a data issue.",
+    "root_cause": "carrier",
+    "proposed_actions": [
+      {
+        "action_type": "customer_message",
+        "reason": "days_late=15 (estimated 2018-08-28, delivered 2018-09-12). The customer's 1-star review (2018-08-30) says she got no communication about the delay. No message exists yet for this order.",
+        "order_id": "3794be706c3088573f54b492768e7689",
+        "seller_id": null,
+        "amount": null,
+        "message": "Olá! Pedimos sinceras desculpas pelo atraso na entrega do seu pedido e pela falta de retorno aos seus contatos. Já registramos o ocorrido e estamos providenciando o reembolso do valor do frete. Agradecemos a sua paciência e ficamos à disposição para ajudar no que precisar."
+      },
+      {
+        "action_type": "refund",
+        "reason": "days_late=15 (more than 7), the root cause is the carrier rather than a data issue, and no refund exists for this order. The amount is the sum of freight_value, which is 20.03 for item 1.",
+        "order_id": "3794be706c3088573f54b492768e7689",
+        "seller_id": null,
+        "amount": 20.03,
+        "message": null
+      }
+    ],
+    "category": "not_applicable",
+    "details": null
+  },
+  "auto_actions": [
+    {
+      "action_type": "customer_message",
+      "reason": "days_late=15 (estimated 2018-08-28, delivered 2018-09-12). The customer's 1-star review (2018-08-30) says she got no communication about the delay. No message exists yet for this order.",
+      "order_id": "3794be706c3088573f54b492768e7689",
+      "seller_id": null,
+      "amount": null,
+      "message": "Olá! Pedimos sinceras desculpas pelo atraso na entrega do seu pedido e pela falta de retorno aos seus contatos. Já registramos o ocorrido e estamos providenciando o reembolso do valor do frete. Agradecemos a sua paciência e ficamos à disposição para ajudar no que precisar."
+    }
+  ],
+  "needs_approval": [
+    {
+      "action_type": "refund",
+      "reason": "days_late=15 (more than 7), the root cause is the carrier rather than a data issue, and no refund exists for this order. The amount is the sum of freight_value, which is 20.03 for item 1.",
+      "order_id": "3794be706c3088573f54b492768e7689",
+      "seller_id": null,
+      "amount": 20.03,
+      "message": null
+    }
+  ],
+  "executed": [
+    {
+      "action_type": "customer_message",
+      "reason": "days_late=15 (estimated 2018-08-28, delivered 2018-09-12). The customer's 1-star review (2018-08-30) says she got no communication about the delay. No message exists yet for this order.",
+      "order_id": "3794be706c3088573f54b492768e7689",
+      "seller_id": null,
+      "amount": null,
+      "message": "Olá! Pedimos sinceras desculpas pelo atraso na entrega do seu pedido e pela falta de retorno aos seus contatos. Já registramos o ocorrido e estamos providenciando o reembolso do valor do frete. Agradecemos a sua paciência e ficamos à disposição para ajudar no que precisar.",
+      "result": {
+        "id": 13,
+        "action_type": "customer_message",
+        "status": "executed",
+        "created_at": "2026-12-12T03:49:58.252984+00:00"
+      }
+    }
+  ],
+  "pending": [
+    {
+      "action_type": "refund",
+      "reason": "days_late=15 (more than 7), the root cause is the carrier rather than a data issue, and no refund exists for this order. The amount is the sum of freight_value, which is 20.03 for item 1.",
+      "order_id": "3794be706c3088573f54b492768e7689",
+      "seller_id": null,
+      "amount": 20.03,
+      "message": null,
+      "result": {
+        "id": 14,
+        "action_type": "refund",
+        "status": "pending_approval",
+        "created_at": "2026-12-12T03:49:58.270195+00:00"
+      }
+    }
+  ],
+  "decision": {
+    "decision": "rejected",
+    "decided_by": "wt"
+  },
+  "decided": [
+    {
+      "action_type": "refund",
+      "reason": "days_late=15 (more than 7), the root cause is the carrier rather than a data issue, and no refund exists for this order. The amount is the sum of freight_value, which is 20.03 for item 1.",
+      "order_id": "3794be706c3088573f54b492768e7689",
+      "seller_id": null,
+      "amount": 20.03,
+      "message": null,
+      "result": {
+        "id": 14,
+        "action_type": "refund",
+        "order_id": "3794be706c3088573f54b492768e7689",
+        "amount": 20.03,
+        "status": "rejected",
+        "decided_by": "wt",
+        "decided_at": "2026-12-12T03:51:44.293169+00:00"
+      }
+    }
+  ],
+  "errors": []
+}

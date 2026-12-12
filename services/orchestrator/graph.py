@@ -1,4 +1,6 @@
 from langgraph.graph import END, START, StateGraph
+from approval import approval
+from executor import make_decision_executor, make_executor
 
 from executor import make_executor
 from llm import get_llm
@@ -37,10 +39,17 @@ def build_graph(all_tools: dict, checkpointer=None):
         g.add_edge(name, "gate")
 
     g.add_node("gate", gate)
-    g.add_node("executor", make_executor(tools_for("executor", all_tools)[0]))
+    exec_tools = {t.name: t for t in tools_for("executor", all_tools)}
+    g.add_node("executor", make_executor(exec_tools["record_action"]))
+    g.add_node("approval", approval)
+    g.add_node("apply_decisions", make_decision_executor(exec_tools["decide_action"]))
 
     g.add_edge(START, "router")
     g.add_conditional_edges("router", lambda s: s["route"], {n: n for n in SPECIALISTS})
     g.add_edge("gate", "executor")
-    g.add_edge("executor", END)
+    g.add_conditional_edges("executor",
+                            lambda s: "approval" if s.get("pending") else END,
+                            {"approval": "approval", END: END})
+    g.add_edge("approval", "apply_decisions")
+    g.add_edge("apply_decisions", END)
     return g.compile(checkpointer=checkpointer)
