@@ -30,3 +30,6 @@ show("refund OK (pending)", record_action("refund", "pending_approval", order_id
 show("refund too large", record_action("refund", "pending_approval", order_id=oid, amount=9999))
 show("invalid action", record_action("delete_order", "executed"))
 show("list_actions", list_actions(order_id=oid))
+
+show("duplicate refund blocked", record_action("refund", "pending_approval",
+     order_id="72652c482c51119a0a338edba23e0027", amount=10))

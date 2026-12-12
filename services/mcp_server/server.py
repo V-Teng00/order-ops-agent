@@ -57,7 +57,11 @@ def get_order(order_id: str) -> dict:
     order = _rows("""
         SELECT o.order_id, o.order_status, o.order_purchase_timestamp, o.order_approved_at,
                o.order_delivered_carrier_date, o.order_estimated_delivery_date,
-               o.order_delivered_customer_date, c.customer_city, c.customer_state
+               o.order_delivered_customer_date, c.customer_city, c.customer_state,
+               EXTRACT(DAY FROM o.order_delivered_customer_date
+                       - o.order_estimated_delivery_date)::int AS days_late,
+               o.order_delivered_customer_date - o.order_estimated_delivery_date
+                       > INTERVAL '60 days' AS possible_data_issue
         FROM orders o JOIN customers c ON c.customer_id = o.customer_id
         WHERE o.order_id = :oid
     """, oid=order_id)
@@ -217,6 +221,19 @@ def record_action(action_type: str, status: str, order_id: str | None = None,
         if amount > paid:
             return {"error": f"Refund {amount} exceeds amount paid {paid}"}
 
+    key_col, key_val = (("seller_id", seller_id) if action_type == "flag_seller"
+                        else ("order_id", order_id))
+    if key_val:
+        dup = _rows(f"""
+            SELECT id, status FROM ops_actions
+            WHERE action_type = :atype AND {key_col} = :kv
+              AND status IN ('executed', 'pending_approval', 'approved')
+            LIMIT 1
+        """, atype=action_type, kv=key_val)
+        if dup:
+            return {"error": f"Duplicate {action_type}: already exists "
+                             f"(id {dup[0]['id']}, {dup[0]['status']})"}
+            
     return _write("""
         INSERT INTO ops_actions (thread_id, action_type, order_id, seller_id, amount,
                                  details, status, decided_by, decided_at)
