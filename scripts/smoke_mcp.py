@@ -1,4 +1,7 @@
 import sys, json
+from server import engine
+from sqlalchemy import text
+
 sys.path.insert(0, "services/mcp_server")
 from server import get_order, find_late_orders, get_seller_stats, get_low_reviews, get_kpi_summary, get_state_stats, record_action, list_actions
 
@@ -33,3 +36,7 @@ show("list_actions", list_actions(order_id=oid))
 
 show("duplicate refund blocked", record_action("refund", "pending_approval",
      order_id="72652c482c51119a0a338edba23e0027", amount=10))
+
+with engine.begin() as c:
+    n = c.execute(text("DELETE FROM ops_actions WHERE details->>'reason' = 'smoke test'")).rowcount
+print(f"\ncleaned up {n} smoke-test row(s)")

@@ -113,7 +113,9 @@ def find_late_orders(min_days_late: int = 1, limit: int = 20) -> list[dict]:
 def get_seller_stats(seller_id: str) -> dict:
     """Performance summary for one seller: location, order count,
     late-delivery rate, average review score and number of bad reviews (score <= 2).
-    Use this to judge whether a seller is causing problems."""
+    Use this to judge whether a seller is causing problems.
+    seller_fault_share_of_late = share of this seller's late orders where the seller
+    shipped after its deadline (vs carrier delay)."""
     seller = _rows("SELECT seller_id, seller_city, seller_state FROM sellers WHERE seller_id = :sid",
                    sid=seller_id)
     if not seller:
@@ -131,7 +133,16 @@ def get_seller_stats(seller_id: str) -> dict:
         WHERE order_id IN (SELECT order_id FROM order_items WHERE seller_id = :sid)
     """, sid=seller_id)
 
-    return {**seller[0], **delivery[0], **reviews[0]}
+    fault = _rows("""
+        SELECT COUNT(DISTINCT o.order_id) AS late_orders,
+               ROUND(AVG(CASE WHEN o.order_delivered_carrier_date > oi.shipping_limit_date
+                              THEN 1.0 ELSE 0.0 END), 3) AS seller_fault_share_of_late
+        FROM orders o JOIN order_items oi ON oi.order_id = o.order_id
+        WHERE oi.seller_id = :sid
+          AND o.order_delivered_customer_date > o.order_estimated_delivery_date
+    """, sid=seller_id)
+    
+    return {**seller[0], **delivery[0], **reviews[0], **fault[0]}
 
 
 @mcp.tool()
@@ -245,14 +256,17 @@ def record_action(action_type: str, status: str, order_id: str | None = None,
 
 
 @mcp.tool()
-def list_actions(order_id: str | None = None, status: str | None = None,
-                 limit: int = 20) -> list[dict]:
+def list_actions(order_id: str | None = None, seller_id: str | None = None,
+                 status: str | None = None, limit: int = 20) -> list[dict]:
     """List recorded operational actions (customer messages, seller flags, refunds),
-    newest first. Filter by order_id and/or status. Use this to check whether an
-    order already has a refund or message before proposing another."""
+    newest first. Filter by order_id, seller_id and/or status. Use this to check whether
+    an order already has a refund or message, or a seller is already flagged, before
+    proposing another."""
     filters, params = ["TRUE"], {"lim": _cap(limit)}
     if order_id:
         filters.append("order_id = :oid"); params["oid"] = order_id
+    if seller_id:
+        filters.append("seller_id = :sid"); params["sid"] = seller_id
     if status:
         filters.append("status = :st"); params["st"] = status
     return _rows(f"""
