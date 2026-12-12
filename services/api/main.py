@@ -14,7 +14,7 @@ load_dotenv()
 
 from arq import create_pool
 from arq.connections import RedisSettings
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from pydantic import BaseModel, Field, model_validator
 
 import runs
@@ -73,12 +73,13 @@ async def _enqueue_event(event: dict) -> dict:
     return {"thread_id": thread_id, "status": "queued"}
 
 
-# ---------- endpoints ----------
+# ---------- health ----------
 @app.get("/health")
 async def health():
     return {"status": "ok"}
 
 
+# ---------- triggers ----------
 @app.post("/webhook", status_code=202, dependencies=auth)
 async def webhook(event: WebhookEvent):
     return await _enqueue_event(event.model_dump(exclude_none=True))
@@ -89,6 +90,12 @@ async def chat(req: ChatRequest):
     return await _enqueue_event({"type": "chat", "text": req.text})
 
 
+# ---------- runs & actions ----------
+@app.get("/runs", dependencies=auth)
+async def list_runs(limit: int = Query(50, ge=1, le=200)):
+    return runs.list_runs(limit)
+
+
 @app.get("/runs/{thread_id}", dependencies=auth)
 async def get_run(thread_id: str):
     run = runs.get_run(thread_id)
@@ -97,9 +104,20 @@ async def get_run(thread_id: str):
     return run
 
 
+@app.get("/actions", dependencies=auth)
+async def list_actions(limit: int = Query(100, ge=1, le=200)):
+    return runs.list_actions(limit)
+
+
+# ---------- approvals ----------
 @app.get("/approvals", dependencies=auth)
 async def list_approvals():
     return runs.list_pending_approvals()
+
+
+@app.get("/approvals/orphaned", dependencies=auth)
+async def orphaned_approvals():
+    return runs.find_orphaned_approvals()
 
 
 @app.post("/approvals/{thread_id}", status_code=202, dependencies=auth)

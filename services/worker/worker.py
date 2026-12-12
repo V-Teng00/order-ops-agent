@@ -50,7 +50,9 @@ async def _run(ctx, graph_input, thread_id: str) -> str:
         runs.update_run(thread_id, "failed", error=f"{type(e).__name__}: {e}")
         raise
     state = out["state"]
-    runs.update_run(thread_id, out["status"], route=state.get("route"), report=state.get("report"))
+    errors = state.get("errors") or []
+    runs.update_run(thread_id, out["status"], route=state.get("route"), report=state.get("report"),
+                    error=json.dumps(errors, ensure_ascii=False, default=str)[:2000] if errors else None)
     print(f"{thread_id}: {out['status']}")
     return out["status"]
 

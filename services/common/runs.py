@@ -47,10 +47,42 @@ def list_pending_approvals() -> list[dict]:
     with engine.connect() as c:
         rows = c.execute(text("""
             SELECT a.id AS action_id, a.thread_id, a.action_type, a.order_id, a.amount,
-                   a.details->>'reason' AS reason, a.created_at
+                   a.details->>'reason' AS reason, a.details->>'message' AS message, a.created_at
             FROM ops_actions a
             JOIN ops_runs r ON r.thread_id = a.thread_id AND r.status = 'paused'
             WHERE a.status = 'pending_approval'
             ORDER BY a.created_at
+        """)).mappings().all()
+    return [dict(r) for r in rows]
+
+def list_runs(limit: int = 50) -> list[dict]:
+    with engine.connect() as c:
+        rows = c.execute(text("""
+            SELECT thread_id, event, status, route, report->>'root_cause' AS root_cause,
+                   error, created_at, updated_at
+            FROM ops_runs ORDER BY created_at DESC LIMIT :lim
+        """), {"lim": limit}).mappings().all()
+    return [dict(r) for r in rows]
+
+
+def list_actions(limit: int = 100) -> list[dict]:
+    with engine.connect() as c:
+        rows = c.execute(text("""
+            SELECT id, thread_id, action_type, order_id, seller_id, amount, status,
+                   decided_by, created_at, decided_at,
+                   details->>'reason' AS reason, details->>'message' AS message
+            FROM ops_actions ORDER BY id DESC LIMIT :lim
+        """), {"lim": limit}).mappings().all()
+    return [dict(r) for r in rows]
+
+def find_orphaned_approvals() -> list[dict]:
+    """Pending actions whose run is not paused: nobody can decide them."""
+    with engine.connect() as c:
+        rows = c.execute(text("""
+            SELECT a.id, a.thread_id, a.order_id, a.amount, r.status AS run_status
+            FROM ops_actions a
+            LEFT JOIN ops_runs r ON r.thread_id = a.thread_id
+            WHERE a.status = 'pending_approval'
+              AND r.status IS DISTINCT FROM 'paused'
         """)).mappings().all()
     return [dict(r) for r in rows]
