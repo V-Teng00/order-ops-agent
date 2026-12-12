@@ -275,6 +275,24 @@ def list_actions(order_id: str | None = None, seller_id: str | None = None,
         FROM ops_actions WHERE {' AND '.join(filters)}
         ORDER BY created_at DESC, id DESC LIMIT :lim
     """, **params)
+    
+@mcp.tool()
+def decide_action(action_id: int, decision: str, decided_by: str) -> dict:
+    """Approve or reject a pending action. INTERNAL: system executor only."""
+    if decision not in ("approved", "rejected"):
+        return {"error": f"Invalid decision: {decision}"}
+    if not decided_by:
+        return {"error": "decided_by is required"}
+
+    rows = _write("""
+        UPDATE ops_actions
+        SET status = :d, decided_by = :by, decided_at = now()
+        WHERE id = :id AND status = 'pending_approval'
+        RETURNING id, action_type, order_id, amount, status, decided_by, decided_at
+    """, d=decision, by=decided_by, id=action_id)
+    if not rows:
+        return {"error": f"Action {action_id} is not pending (already decided or missing)"}
+    return rows[0]
 
 if __name__ == "__main__":
     mcp.run()  # stdio transport by default
