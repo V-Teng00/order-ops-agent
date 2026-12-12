@@ -1,0 +1,20 @@
+{
+  "event": {
+    "type": "seller_check",
+    "seller_id": "2a1348e9addc1af5aaa619b1a3679d6b"
+  },
+  "route": "seller",
+  "route_method": "rule",
+  "report": {
+    "summary": "Seller 2a1348e9addc1af5aaa619b1a3679d6b (belo horizonte, MG) has 52 orders, 13 late orders, a late rate of 0.271, an average review of 3.12 and 19 bad reviews. The platform late rate is 0.081 across 99,441 orders, so 2x is 0.162. The seller does not meet the flag rule. seller_fault_share_of_late is 0.467, below the 0.5 threshold, so most of its late orders are carrier-caused. Rule checks: orders 52 >= 20 passes. Late rate 0.271 > 0.162 passes. Seller fault share 0.467 >= 0.5 fails. No flag is proposed, and list_actions shows no existing actions for this seller. I recommend continued monitoring, because the late rate is about 3.3x the baseline and reviews are weak.",
+    "root_cause": "carrier",
+    "proposed_actions": [],
+    "category": null,
+    "details": null
+  },
+  "auto_actions": [],
+  "needs_approval": [],
+  "executed": [],
+  "pending": [],
+  "errors": []
+}

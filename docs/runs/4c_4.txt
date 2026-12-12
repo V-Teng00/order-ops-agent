@@ -1,0 +1,20 @@
+{
+  "event": {
+    "type": "daily_report",
+    "date": "2018-08-15"
+  },
+  "route": "report",
+  "route_method": "rule",
+  "report": {
+    "summary": "Orders for 2018-08-08 to 2018-08-15 were 1,854, down 336 (-15.3%) from 2,190 in the previous week. The late-delivery rate fell from 16% to 9% (-7 pp). Average delivery time improved from 8.8 to 8.3 days (-0.5 days, -5.7%). All-time regional data shows CE, BA and RJ with the highest late rates among states with more than 1,000 orders.",
+    "root_cause": "not_applicable",
+    "proposed_actions": [],
+    "category": null,
+    "details": "## Weekly Ops Report: week ending 2018-08-15 (end date exclusive)\n\nCurrent period: 2018-08-08 to 2018-08-15. Previous period: 2018-08-01 to 2018-08-08.\n\n### (a) KPI table\n\n| Metric | Previous | Current | Change |\n|---|---|---|---|\n| Orders | 2,190 | 1,854 | -336 (-15.3%) |\n| Late-delivery rate | 16% | 9% | -7 pp |\n| Avg delivery days | 8.8 | 8.3 | -0.5 days (-5.7%) |\n\n### (b) Notable changes\n- Order volume dropped about 15% week over week.\n- The late-delivery rate fell by 7 percentage points, from 16% to 9%. This is a large swing.\n- Average delivery time improved by 0.5 days.\n\n### (c) Top 5 late-rate states (ALL-TIME figures, states with >1000 orders)\n\n| Rank | State | All-time orders | All-time late rate | All-time avg review |\n|---|---|---|---|---|\n| 1 | CE | 1,336 | 15.3% | 3.85 |\n| 2 | BA | 3,380 | 14.0% | 3.86 |\n| 3 | RJ | 12,852 | 13.5% | 3.88 |\n| 4 | ES | 2,033 | 12.2% | 4.04 |\n| 5 | PE | 1,652 | 10.8% | 4.01 |\n\nFor comparison, SP (the largest state, 41,746 orders) has an all-time late rate of 5.9%.\n\n### (d) Caveats\n- The state figures are all-time, not for this week. They give regional context only and cannot explain the week-over-week change.\n- The weekly late rates are rounded to whole percentages, so the exact change may differ slightly from 7 pp.\n- The tools give no breakdown of the weekly change by state, seller or carrier, so no cause can be assigned from this data.\n- Only one week of comparison is available. The change may be normal weekly variation, so check trends over more weeks before drawing conclusions.\n- The late rate for the most recent week may be affected by orders whose delivery status is not yet final."
+  },
+  "auto_actions": [],
+  "needs_approval": [],
+  "executed": [],
+  "pending": [],
+  "errors": []
+}

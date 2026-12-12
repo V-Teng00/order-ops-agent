@@ -6,39 +6,41 @@ from mcp_client import tools_for
 from policy import gate
 from router import make_router
 from specialists.base import build_specialist, run_specialist
+from specialists.complaint import COMPLAINT_PROMPT, complaint_task
 from specialists.delivery import DELIVERY_PROMPT, delivery_task
+from specialists.report import REPORT_PROMPT, report_task
+from specialists.seller import SELLER_PROMPT, seller_task
 from state import OpsState
+
+SPECIALISTS = {
+    "delivery": (DELIVERY_PROMPT, delivery_task),
+    "complaint": (COMPLAINT_PROMPT, complaint_task),
+    "seller": (SELLER_PROMPT, seller_task),
+    "report": (REPORT_PROMPT, report_task),
+}
+
+
+def _specialist_node(agent, task_fn):
+    async def node(state: dict) -> dict:
+        return {"report": await run_specialist(agent, task_fn(state["event"]))}
+    return node
 
 
 def build_graph(all_tools: dict, checkpointer=None):
     llm = get_llm()
-    delivery_agent = build_specialist(llm, tools_for("delivery", all_tools), DELIVERY_PROMPT)
-    record_action = tools_for("executor", all_tools)[0]
-
-    async def delivery(state: dict) -> dict:
-        return {"report": await run_specialist(delivery_agent, delivery_task(state["event"]))}
-
-    def not_implemented(state: dict) -> dict:
-        return {"report": {"summary": f"Specialist '{state['route']}' not built yet (Step 4c).",
-                           "root_cause": "not_applicable", "proposed_actions": []}}
-
     g = StateGraph(OpsState)
     g.add_node("router", make_router(llm))
-    g.add_node("delivery", delivery)
-    g.add_node("not_implemented", not_implemented)
+
+    for name, (prompt, task_fn) in SPECIALISTS.items():
+        agent = build_specialist(llm, tools_for(name, all_tools), prompt)
+        g.add_node(name, _specialist_node(agent, task_fn))
+        g.add_edge(name, "gate")
+
     g.add_node("gate", gate)
-    g.add_node("executor", make_executor(record_action))
+    g.add_node("executor", make_executor(tools_for("executor", all_tools)[0]))
 
     g.add_edge(START, "router")
-    g.add_conditional_edges("router", lambda s: s["route"], {
-        "delivery": "delivery",
-        "complaint": "not_implemented",
-        "seller": "not_implemented",
-        "report": "not_implemented",
-    })
-    g.add_edge("delivery", "gate")
+    g.add_conditional_edges("router", lambda s: s["route"], {n: n for n in SPECIALISTS})
     g.add_edge("gate", "executor")
     g.add_edge("executor", END)
-    g.add_edge("not_implemented", END)
-
     return g.compile(checkpointer=checkpointer)

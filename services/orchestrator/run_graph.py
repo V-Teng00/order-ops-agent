@@ -21,8 +21,13 @@ async def main(event: dict):
 
 if __name__ == "__main__":
     kind = sys.argv[1]
+    arg = sys.argv[2] if len(sys.argv) > 2 else None
     if kind == "chat":
         event = {"type": "chat", "text": " ".join(sys.argv[2:])}
+    elif kind == "seller_check":
+        event = {"type": kind, "seller_id": arg}
+    elif kind == "daily_report":
+        event = {"type": kind, "date": arg}
     else:
-        event = {"type": kind, "order_id": sys.argv[2] if len(sys.argv) > 2 else None}
+        event = {"type": kind, "order_id": arg}
     asyncio.run(main(event))

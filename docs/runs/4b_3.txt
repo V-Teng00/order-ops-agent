@@ -1,0 +1,18 @@
+{
+  "event": {
+    "type": "chat",
+    "text": "Why was order 72652c482c51119a0a338edba23e0027 late?"
+  },
+  "route": "delivery",
+  "route_method": "llm",
+  "report": {
+    "summary": "Order 72652c482c51119a0a338edba23e0027 was delivered 18 days late (estimated 2018-08-23, delivered 2018-09-10). The cause was the carrier. The seller, 54c04bdb5ec46762f8f08c7e8f86ed4a, handed the package to the carrier on 2018-08-13, before the 2018-08-14 shipping limit, and seller_shipped_late is false. The carrier then took about 4 weeks to deliver. The seller's late rate is 11.1% over 18 orders, against a platform rate of 8.1%. That is below 2x the platform rate, and the cause is not the seller, so no seller flag applies. The customer left a 2-star review titled 'Demora na entrega'. A customer message (id 2, executed) and a freight refund of 24.91 (id 3, pending_approval) already exist for this order, so I am proposing nothing new.",
+    "root_cause": "carrier",
+    "proposed_actions": []
+  },
+  "auto_actions": [],
+  "needs_approval": [],
+  "executed": [],
+  "pending": [],
+  "errors": []
+}

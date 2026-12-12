@@ -28,6 +28,8 @@ def make_router(llm):
         event = state["event"]
         if event["type"] in EVENT_ROUTES:                       # structured event: rules
             return {"route": EVENT_ROUTES[event["type"]], "route_method": "rule"}
+        if event["type"] != "chat":
+            raise ValueError(f"Unknown event type: {event['type']}")
 
         decision = await classifier.ainvoke(                    # free text: LLM
             [{"role": "system", "content": ROUTER_PROMPT},

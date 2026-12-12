@@ -1,0 +1,51 @@
+{
+  "event": {
+    "type": "late_delivery",
+    "order_id": "ca07593549f1816d26a572e06dc1eab6"
+  },
+  "route": "delivery",
+  "route_method": "rule",
+  "report": {
+    "summary": "Order ca07593549f1816d26a572e06dc1eab6 was delivered on 2017-09-19, which is 181 days after the estimated date of 2017-03-22. The order is flagged possible_data_issue=true. The 181-day gap is implausible: the carrier handoff was on 2017-03-08 and the order has no review. The only item (seller 2a1348e9addc1af5aaa619b1a3679d6b) has seller_shipped_late=true, with a shipping limit of 2017-02-25 and a handoff on 2017-03-08. Because of the data flag, I classed the root cause as data_issue and did not treat the lateness as confirmed seller fault. The seller's late_rate is 0.271 across 52 orders, against a platform rate of 0.081, which is about 3.3x. That would normally justify a flag, but the root cause is not 'seller'. A refund is barred for data_issue orders, although days_late is above 7. No actions exist yet for this order. I propose only a neutral customer message, and the delivery date should be checked by a human.",
+    "root_cause": "data_issue",
+    "proposed_actions": [
+      {
+        "action_type": "customer_message",
+        "reason": "days_late=181 (delivered 2017-09-19 vs estimated 2017-03-22) for order ca07593549f1816d26a572e06dc1eab6, and no existing action is recorded. The message apologises for the delay and does not assign blame. The delivery timeline may be a data error, so it makes no claims about specific dates.",
+        "order_id": "ca07593549f1816d26a572e06dc1eab6",
+        "seller_id": null,
+        "amount": null,
+        "message": "Olá! Identificamos que a entrega do seu pedido ocorreu após a data prevista e pedimos sinceras desculpas pelo transtorno. Estamos revisando o seu caso para entender o que aconteceu. Se precisar de qualquer ajuda, estamos à disposição. Obrigado pela compreensão!"
+      }
+    ]
+  },
+  "auto_actions": [
+    {
+      "action_type": "customer_message",
+      "reason": "days_late=181 (delivered 2017-09-19 vs estimated 2017-03-22) for order ca07593549f1816d26a572e06dc1eab6, and no existing action is recorded. The message apologises for the delay and does not assign blame. The delivery timeline may be a data error, so it makes no claims about specific dates.",
+      "order_id": "ca07593549f1816d26a572e06dc1eab6",
+      "seller_id": null,
+      "amount": null,
+      "message": "Olá! Identificamos que a entrega do seu pedido ocorreu após a data prevista e pedimos sinceras desculpas pelo transtorno. Estamos revisando o seu caso para entender o que aconteceu. Se precisar de qualquer ajuda, estamos à disposição. Obrigado pela compreensão!"
+    }
+  ],
+  "needs_approval": [],
+  "executed": [
+    {
+      "action_type": "customer_message",
+      "reason": "days_late=181 (delivered 2017-09-19 vs estimated 2017-03-22) for order ca07593549f1816d26a572e06dc1eab6, and no existing action is recorded. The message apologises for the delay and does not assign blame. The delivery timeline may be a data error, so it makes no claims about specific dates.",
+      "order_id": "ca07593549f1816d26a572e06dc1eab6",
+      "seller_id": null,
+      "amount": null,
+      "message": "Olá! Identificamos que a entrega do seu pedido ocorreu após a data prevista e pedimos sinceras desculpas pelo transtorno. Estamos revisando o seu caso para entender o que aconteceu. Se precisar de qualquer ajuda, estamos à disposição. Obrigado pela compreensão!",
+      "result": {
+        "id": 4,
+        "action_type": "customer_message",
+        "status": "executed",
+        "created_at": "2026-12-12T03:15:15.600112+00:00"
+      }
+    }
+  ],
+  "pending": [],
+  "errors": []
+}

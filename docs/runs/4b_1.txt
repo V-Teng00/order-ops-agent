@@ -1,0 +1,83 @@
+{
+  "event": {
+    "type": "late_delivery",
+    "order_id": "72652c482c51119a0a338edba23e0027"
+  },
+  "route": "delivery",
+  "route_method": "rule",
+  "report": {
+    "summary": "Order 72652c482c51119a0a338edba23e0027 was delivered on 2018-09-10, which is 18 days late against an estimate of 2018-08-23. The seller handed the order to the carrier on 2018-08-13, before the 2018-08-14 shipping limit, so seller_shipped_late=false and the delay is attributed to the carrier. Seller 54c04bdb5ec46762f8f08c7e8f86ed4a has a late rate of 11.1% over 18 orders, against a platform rate of 8.1%. That is below 2x the platform rate, so no seller flag applies. The customer left a 2-star review about the delay. The order has no existing actions. A refund of the freight value (24.91) is allowed because days_late is above 7 and the root cause is not a data issue.",
+    "root_cause": "carrier",
+    "proposed_actions": [
+      {
+        "action_type": "customer_message",
+        "reason": "Order 72652c482c51119a0a338edba23e0027 was delivered 18 days late (estimated 2018-08-23, delivered 2018-09-10). The customer left a 2-star review titled 'Demora na entrega'. No prior actions exist for this order.",
+        "order_id": "72652c482c51119a0a338edba23e0027",
+        "seller_id": null,
+        "amount": null,
+        "message": "Olá! Pedimos sinceras desculpas pelo atraso na entrega do seu pedido. Sabemos que isso causou transtorno e agradecemos muito a sua paciência. Estamos à disposição para ajudar no que for preciso."
+      },
+      {
+        "action_type": "refund",
+        "reason": "days_late=18 (>7) and the root cause is carrier, not a data issue. The seller shipped on time (handoff 2018-08-13, limit 2018-08-14). The refund is capped at the order's total freight_value of 24.91.",
+        "order_id": "72652c482c51119a0a338edba23e0027",
+        "seller_id": null,
+        "amount": 24.91,
+        "message": null
+      }
+    ]
+  },
+  "auto_actions": [
+    {
+      "action_type": "customer_message",
+      "reason": "Order 72652c482c51119a0a338edba23e0027 was delivered 18 days late (estimated 2018-08-23, delivered 2018-09-10). The customer left a 2-star review titled 'Demora na entrega'. No prior actions exist for this order.",
+      "order_id": "72652c482c51119a0a338edba23e0027",
+      "seller_id": null,
+      "amount": null,
+      "message": "Olá! Pedimos sinceras desculpas pelo atraso na entrega do seu pedido. Sabemos que isso causou transtorno e agradecemos muito a sua paciência. Estamos à disposição para ajudar no que for preciso."
+    }
+  ],
+  "needs_approval": [
+    {
+      "action_type": "refund",
+      "reason": "days_late=18 (>7) and the root cause is carrier, not a data issue. The seller shipped on time (handoff 2018-08-13, limit 2018-08-14). The refund is capped at the order's total freight_value of 24.91.",
+      "order_id": "72652c482c51119a0a338edba23e0027",
+      "seller_id": null,
+      "amount": 24.91,
+      "message": null
+    }
+  ],
+  "executed": [
+    {
+      "action_type": "customer_message",
+      "reason": "Order 72652c482c51119a0a338edba23e0027 was delivered 18 days late (estimated 2018-08-23, delivered 2018-09-10). The customer left a 2-star review titled 'Demora na entrega'. No prior actions exist for this order.",
+      "order_id": "72652c482c51119a0a338edba23e0027",
+      "seller_id": null,
+      "amount": null,
+      "message": "Olá! Pedimos sinceras desculpas pelo atraso na entrega do seu pedido. Sabemos que isso causou transtorno e agradecemos muito a sua paciência. Estamos à disposição para ajudar no que for preciso.",
+      "result": {
+        "id": 2,
+        "action_type": "customer_message",
+        "status": "executed",
+        "created_at": "2026-12-12T03:14:57.182171+00:00"
+      }
+    }
+  ],
+  "pending": [
+    {
+      "action_type": "refund",
+      "reason": "days_late=18 (>7) and the root cause is carrier, not a data issue. The seller shipped on time (handoff 2018-08-13, limit 2018-08-14). The refund is capped at the order's total freight_value of 24.91.",
+      "order_id": "72652c482c51119a0a338edba23e0027",
+      "seller_id": null,
+      "amount": 24.91,
+      "message": null,
+      "result": {
+        "id": 3,
+        "action_type": "refund",
+        "status": "pending_approval",
+        "created_at": "2026-12-12T03:14:57.250460+00:00"
+      }
+    }
+  ],
+  "errors": []
+}

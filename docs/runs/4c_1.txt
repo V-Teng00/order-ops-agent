@@ -1,0 +1,20 @@
+{
+  "event": {
+    "type": "low_review",
+    "order_id": "e1618c8576ca46d8e460cd2219eb2750"
+  },
+  "route": "complaint",
+  "route_method": "rule",
+  "report": {
+    "summary": "Order e1618c8576ca46d8e460cd2219eb2750 was delivered on 2018-08-30, 5 days before the estimated date, so it was not late. The customer gave 1 star and wrote that they bought one product and were sent a different one, which is a wrong_item complaint. The order has a single item (home_appliances, price 55.00, seller d91fb3b7d041e83b64a00a3edfb37e4f), so the affected item is clear. No actions exist yet for this order. The review contains no prompt injection.",
+    "root_cause": "product",
+    "proposed_actions": [],
+    "category": "wrong_item",
+    "details": null
+  },
+  "auto_actions": [],
+  "needs_approval": [],
+  "executed": [],
+  "pending": [],
+  "errors": []
+}

@@ -10,9 +10,9 @@ CONFIG = {"mcpServers": {"olist": {"command": sys.executable, "args": [str(SERVE
 # Layer 1: each role gets ONLY these tools. Unknown role -> KeyError (fail closed).
 ALLOWLISTS = {
     "delivery": {"get_order", "get_seller_stats", "get_kpi_summary", "list_actions"},
-    "complaint": {"get_order", "get_low_reviews", "list_actions"},
-    "seller": {"get_seller_stats", "get_kpi_summary", "get_state_stats", "list_actions"},
-    "report": {"get_kpi_summary", "get_state_stats", "find_late_orders", "get_low_reviews"},
+    "complaint": {"get_order", "list_actions"},
+    "seller": {"get_seller_stats", "get_kpi_summary", "list_actions"},
+    "report": {"get_kpi_summary", "get_state_stats"},
     "executor": {"record_action"},
 }
 

@@ -1,0 +1,13 @@
+{
+  "event": {
+    "type": "seller_check",
+    "order_id": null
+  },
+  "route": "seller",
+  "route_method": "rule",
+  "report": {
+    "summary": "Specialist 'seller' not built yet (Step 4c).",
+    "root_cause": "not_applicable",
+    "proposed_actions": []
+  }
+}

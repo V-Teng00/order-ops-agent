@@ -1,4 +1,5 @@
-from typing import Literal, TypedDict
+import operator
+from typing import Annotated, Literal, TypedDict
 from pydantic import BaseModel, Field
 
 
@@ -15,7 +16,12 @@ class SpecialistReport(BaseModel):
     summary: str = Field(description="Findings in 2-4 sentences, with IDs and numbers")
     root_cause: Literal["seller", "carrier", "product", "customer_service",
                         "data_issue", "unknown", "not_applicable"]
-    proposed_actions: list[Action] = Field(default_factory=list)
+    proposed_actions: list[Action] = Field(
+        description="Every action required by the action rules. Use [] only if the rules require none.")
+    category: Literal["late", "missing_item", "wrong_item", "defective", "not_as_described",
+                      "no_response", "other", "not_applicable"] = Field(
+        description="Complaint category; 'not_applicable' for non-complaint specialists")
+    details: str | None = Field(description="Longer markdown body for reports; null otherwise")
 
 
 class OpsState(TypedDict, total=False):
@@ -27,4 +33,4 @@ class OpsState(TypedDict, total=False):
     needs_approval: list[dict]  # set by gate
     executed: list[dict]        # set by executor
     pending: list[dict]
-    errors: list[dict]
+    errors: Annotated[list[dict], operator.add]

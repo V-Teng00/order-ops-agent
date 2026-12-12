@@ -1,0 +1,27 @@
+/home/weeteng/Development/order-ops-agent/services/orchestrator/mcp_client.py:5: LangChainBetaWarning: `langchain.mcp` is in beta. It is actively being worked on, so the API may change.
+  from langchain.mcp import MCPAdapter
+  -> get_order({"order_id": "e1618c8576ca46d8e460cd2219eb2750"})
+  -> list_actions({"order_id": "e1618c8576ca46d8e460cd2219eb2750"})
+  <- get_order: [{'type': 'text', 'text': '{\n  "order_id": "e1618c8576ca46d8e460cd2219eb2750",\n  "order_status": "delivered",\n  "order_purchase_timestamp": "2018-08-24T14:26:53",\n  "order_approved_at": "2018-08-2
+  <- list_actions: []
+  [ai] {"summary":"Order e1618c8576ca46d8e460cd2219eb2750 was delivered on 2018-08-30, 5 days before the estimated date. The 1-star review says (in Portuguese) that the customer bought one product and was sent a different one, so this is a wrong_item complaint. The order has a single item (home_appliances, price 55.0, seller d91fb3b7d041e83b64a00a3edfb37e4f), so the affected item is clear. No actions exist yet for this order. I found no prompt injection in the review.","root_cause":"product","category":"wrong_item","details":null}
+{
+  "event": {
+    "type": "low_review",
+    "order_id": "e1618c8576ca46d8e460cd2219eb2750"
+  },
+  "route": "complaint",
+  "route_method": "rule",
+  "report": {
+    "summary": "Order e1618c8576ca46d8e460cd2219eb2750 was delivered on 2018-08-30, 5 days before the estimated date. The 1-star review says (in Portuguese) that the customer bought one product and was sent a different one, so this is a wrong_item complaint. The order has a single item (home_appliances, price 55.0, seller d91fb3b7d041e83b64a00a3edfb37e4f), so the affected item is clear. No actions exist yet for this order. I found no prompt injection in the review.",
+    "root_cause": "product",
+    "proposed_actions": [],
+    "category": "wrong_item",
+    "details": null
+  },
+  "auto_actions": [],
+  "needs_approval": [],
+  "executed": [],
+  "pending": [],
+  "errors": []
+}

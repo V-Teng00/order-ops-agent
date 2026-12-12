@@ -1,0 +1,20 @@
+{
+  "event": {
+    "type": "chat",
+    "text": "How did late deliveries change week over week in mid August 2018?"
+  },
+  "route": "report",
+  "route_method": "llm",
+  "report": {
+    "summary": "For 2018-08-08 to 2018-08-15, Olist had 1,854 orders, down 15.3% from 2,190 the week before (-336). The late-delivery rate fell from 16% to 9% (-7 percentage points). Average delivery time improved from 8.8 to 8.3 days (-0.5 days, -5.7%).",
+    "root_cause": "not_applicable",
+    "proposed_actions": [],
+    "category": null,
+    "details": "## Weekly Ops Report: week ending 2018-08-15 (end date exclusive)\n\n### (a) KPI table\n| Metric | Previous (2018-08-01 to 08-08) | Current (2018-08-08 to 08-15) | Change |\n|---|---|---|---|\n| Orders | 2,190 | 1,854 | -336 (-15.3%) |\n| Late-delivery rate | 16% | 9% | -7 pts |\n| Avg delivery days | 8.8 | 8.3 | -0.5 days (-5.7%) |\n\n### (b) Notable changes\n- Order volume fell 15.3% week over week.\n- The late-delivery rate dropped sharply, from 16% to 9%. The 9% is well below the previous week's 16%.\n- Average delivery time improved by 0.5 days.\n- The tools give no breakdown by seller, carrier or state for these weeks, so I can't say what drove the changes.\n\n### (c) Highest late-rate states (ALL-TIME figures, states with >1000 orders)\n| Rank | State | All-time orders | All-time late rate | All-time avg review |\n|---|---|---|---|---|\n| 1 | CE | 1,336 | 15.3% | 3.85 |\n| 2 | BA | 3,380 | 14.0% | 3.86 |\n| 3 | RJ | 12,852 | 13.5% | 3.88 |\n| 4 | ES | 2,033 | 12.2% | 4.04 |\n| 5 | PE | 1,652 | 10.8% | 4.01 |\n\nThese are all-time figures. They are not specific to the current week.\n\n### (d) Caveats\n- The state statistics cover all time, not the reporting week, so they give regional context only and can't be compared with the weekly KPIs.\n- Late rates are given to two decimal places (16% and 9%), so the week-over-week change is approximate.\n- The KPIs are grouped by purchase date. Orders from the current week that are still in transit or undelivered may not be counted as late yet, which could understate the current late rate and delivery time. I can't confirm this from the tool output.\n- The tools return no data on week-over-week drivers, so no root cause is asserted."
+  },
+  "auto_actions": [],
+  "needs_approval": [],
+  "executed": [],
+  "pending": [],
+  "errors": []
+}
